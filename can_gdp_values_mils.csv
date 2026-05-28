@@ -1,0 +1,43 @@
+﻿"Gross domestic product (GDP) at basic prices, by industry, provinces and territories (x 1,000,000) 1 2 3 4"
+"Frequency: Annual"
+"Table: 36-10-0711-01"
+"Release date: 2026-05-01"
+"Geography: Province or territory"
+""
+""
+
+"Prices","Current dollars",,,,
+"North American Industry Classification System (NAICS)","All industries  [T001] 5",,,,
+"Geography","2021","2022","2023","2024","2025"
+,"Dollars",,,,
+"Newfoundland and Labrador","35,730.4","39,102.4","..","..",".."
+"Prince Edward Island","7,760.6","8,602.0","..","..",".."
+"Nova Scotia","46,618.2","50,952.8","..","..",".."
+"New Brunswick","37,290.0","40,416.7","..","..",".."
+"Quebec","468,856.5","512,822.6","..","..",".."
+"Ontario","903,203.1","987,790.7","..","..",".."
+"Manitoba","73,459.4","81,892.1","..","..",".."
+"Saskatchewan","82,682.3","110,789.5","..","..",".."
+"Alberta","366,736.1","456,439.6","..","..",".."
+"British Columbia","330,874.0","372,203.6","..","..",".."
+"Yukon","3,495.9","3,739.4","..","..",".."
+"Northwest Territories","4,577.2","5,121.0","..","..",".."
+"Nunavut","4,323.3","4,310.2","..","..",".."
+
+Symbol legend:
+.., not available for a specific reference period
+
+
+
+
+Footnotes:
+1,"This table replaces table 36-10-0402. Data in this table are not fully comparable with those previously published."
+2,"For the chained dollars, the aggregates are not equal to the sum of their components."
+3,"The chained dollars are not intended for use in analyzing shares or levels, as they do not represent the nominal structure of the economy or nominal gross domestic product (GDP). The chained dollars GDP estimates are based on the Fisher volume index and are useful for analyzing trends or growth rates. For share or level analysis, use current dollars GDP estimates, as they represent the nominal structure of the economy."
+4,"With November 6, 2025 release, the provincial and territorial gross domestic product (GDP) by industry adopted the <a href="https://www.statcan.gc.ca/en/subjects/standard/naics/2022/v1/index" rel="external noopener noreferrer" target="_blank">North American Industry Classification System (NAICS) Canada 2022 version 1.0 (opens new window)</a>."
+5,"The alphanumeric code represents an aggregation of North American Industry Classification System (NAICS) industries, whose definition is available in the <a href="https://www.statcan.gc.ca/en/statistical-programs/document/1303_D7_V4" rel="external noopener noreferrer" target="_blank">Gross domestic product (GDP) by industry, Industry code concordance (opens new window)</a>."
+
+
+
+"How to cite: Statistics Canada. Table 36-10-0711-01  Gross domestic product (GDP) at basic prices, by industry, provinces and territories (x 1,000,000)"
+https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610071101

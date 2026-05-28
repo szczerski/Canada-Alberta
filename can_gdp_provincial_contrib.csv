@@ -1,0 +1,41 @@
+﻿"Gross domestic product (GDP) at basic prices, by industry, provinces and territories 1 2 3 4"
+"Frequency: Annual"
+"Table: 36-10-0711-01"
+"Release date: 2026-05-01"
+"Geography: Province or territory"
+""
+""
+
+"Prices","Contributions to percent change 5",,,,
+"North American Industry Classification System (NAICS)","All industries  [T001] 6",,,,
+"Geography","2021","2022","2023","2024","2025"
+,"Percentage point",,,,
+"Newfoundland and Labrador","1.058","-1.087","-3.186","2.645","3.513"
+"Prince Edward Island","7.807","5.043","2.898","3.889","2.781"
+"Nova Scotia","6.450","5.009","2.381","3.032","2.260"
+"New Brunswick","5.466","2.090","2.155","2.589","1.993"
+"Quebec","7.175","4.395","0.676","1.703","0.607"
+"Ontario","6.242","4.306","2.391","1.719","1.281"
+"Manitoba","1.605","4.718","2.556","1.501","1.336"
+"Saskatchewan","-2.175","10.101","2.981","3.103","2.205"
+"Alberta","5.319","5.771","2.413","2.955","2.651"
+"British Columbia","7.783","4.687","2.829","1.190","2.022"
+"Yukon","9.855","3.262","1.465","-2.498","0.613"
+"Northwest Territories","3.166","-0.316","0.420","-0.743","-1.998"
+"Nunavut","6.695","2.540","3.747","7.145","0.141"
+
+
+
+
+Footnotes:
+1,"This table replaces table 36-10-0402. Data in this table are not fully comparable with those previously published."
+2,"For the chained dollars, the aggregates are not equal to the sum of their components."
+3,"The chained dollars are not intended for use in analyzing shares or levels, as they do not represent the nominal structure of the economy or nominal gross domestic product (GDP). The chained dollars GDP estimates are based on the Fisher volume index and are useful for analyzing trends or growth rates. For share or level analysis, use current dollars GDP estimates, as they represent the nominal structure of the economy."
+4,"With November 6, 2025 release, the provincial and territorial gross domestic product (GDP) by industry adopted the <a href="https://www.statcan.gc.ca/en/subjects/standard/naics/2022/v1/index" rel="external noopener noreferrer" target="_blank">North American Industry Classification System (NAICS) Canada 2022 version 1.0 (opens new window)</a>."
+5,"Contributions to percentage change (CPC) in real gross domestic product (GDP) show how much each industry contributed to the total percent increase or decrease in GDP of a province or territory's economy. These should not be interpreted as proportions of GDP. They are presented directly as a contribution in percentage points of the underlying components to the total economy. For additional information, please consult: <a href="https://www.statcan.gc.ca/en/statistical-programs/document/1303_D10_V2" rel="external noopener noreferrer" target="_blank">Contributions to percent change (opens new window)</a>."
+6,"The alphanumeric code represents an aggregation of North American Industry Classification System (NAICS) industries, whose definition is available in the <a href="https://www.statcan.gc.ca/en/statistical-programs/document/1303_D7_V4" rel="external noopener noreferrer" target="_blank">Gross domestic product (GDP) by industry, Industry code concordance (opens new window)</a>."
+
+
+
+"How to cite: Statistics Canada. Table 36-10-0711-01  Gross domestic product (GDP) at basic prices, by industry, provinces and territories"
+https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610071101

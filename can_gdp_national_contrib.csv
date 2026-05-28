@@ -1,0 +1,40 @@
+﻿"Gross domestic product (GDP) at basic prices, by industry, provinces and territories, contributions to national percentage change 1 2 3 4"
+"Frequency: Annual"
+"Table: 36-10-0658-01"
+"Release date: 2026-05-01"
+"Geography: Province or territory"
+""
+""
+
+"North American Industry Classification System (NAICS) 5","All industries  [T001] 5",,,,
+"Value","Contributions to national percentage change",,,,
+"Geography","2021","2022","2023","2024","2025"
+,"Percentage point",,,,
+"Newfoundland and Labrador","0.016","-0.017","-0.046","0.036","0.047"
+"Prince Edward Island","0.025","0.016","0.009","0.013","0.009"
+"Nova Scotia","0.128","0.097","0.046","0.060","0.045"
+"New Brunswick","0.088","0.033","0.033","0.040","0.031"
+"Quebec","1.427","0.858","0.131","0.330","0.119"
+"Ontario","2.417","1.621","0.894","0.654","0.491"
+"Manitoba","0.052","0.145","0.079","0.047","0.041"
+"Saskatchewan","-0.080","0.375","0.116","0.113","0.077"
+"Alberta","0.786","0.934","0.400","0.475","0.420"
+"British Columbia","1.071","0.654","0.393","0.167","0.281"
+"Yukon","0.014","0.005","0.002","-0.004","0.001"
+"Northwest Territories","0.006","-0.001","0.001","-0.001","-0.003"
+"Nunavut","0.013","0.004","0.006","0.012","0.000"
+
+
+
+
+Footnotes:
+1,"This table shows how industries and sectors within provinces and territories contributed to the total real national Gross domestic product (GDP) percentage change, annually."
+2,"For the years where supply and use tables are not available, the sum of the provincial and territorial contributions to percent change may not sum to the annualized national monthly growth rates published by the national monthly Gross domestic product (GDP) by industry program due to differences in compilation methods, revision cycle, rounding and the exclusion of the region outside Canada."
+3,"The provincial and territorial contributions to national percentage change statistic is compiled in coherence with national monthly Gross domestic product (GDP) by industry program's industry structure. Details are provided for goods-producing industries (T002) as these industries, in general, are more significantly impacted by changes in market conditions (such as price or exchange rate fluctuations, domestic or international demand, trade of goods and so on) than services-producing industries (T003). The T003 information is presented at a NAICS 2 digit aggregation to show provincial and territorial contributions by sector."
+4,"With November 6, 2025 release, the provincial and territorial gross domestic product (GDP) by industry adopted the <a href="https://www.statcan.gc.ca/en/subjects/standard/naics/2022/v1/index" rel="external noopener noreferrer" target="_blank">North American Industry Classification System (NAICS) Canada 2022 version 1.0 (opens new window)</a>."
+5,"The alphanumeric code represents an aggregation of North American Industry Classification System (NAICS) industries, whose definition is available in the <a href="https://www.statcan.gc.ca/en/statistical-programs/document/1303_D7_V4" rel="external noopener noreferrer" target="_blank">Gross domestic product (GDP) by industry, Industry code concordance (opens new window)</a>."
+
+
+
+"How to cite: Statistics Canada. Table 36-10-0658-01  Gross domestic product (GDP) at basic prices, by industry, provinces and territories, contributions to national percentage change"
+https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610065801
