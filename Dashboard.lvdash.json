@@ -1,0 +1,333 @@
+{
+  "datasets": [
+    {
+      "name": "6fbf4d1d",
+      "displayName": "can_gdp_per_capita_2022",
+      "config": {
+        "version": "1.1",
+        "source": "replot.macroeconomics.can_gdp_per_capita_2022",
+        "dimensions": [
+          {
+            "name": "Province",
+            "expr": "source.Province",
+            "displayName": "Province"
+          },
+          {
+            "name": "Total_GDP_CAD",
+            "expr": "source.Total_GDP_CAD",
+            "displayName": "Total GDP CAD"
+          },
+          {
+            "name": "Total_Population",
+            "expr": "source.Total_Population",
+            "displayName": "Total Population"
+          },
+          {
+            "name": "GDP_per_Capita_CAD",
+            "expr": "source.GDP_per_Capita_CAD",
+            "displayName": "GDP Per Capita CAD"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "canada_gdp_data",
+      "displayName": "Canada GDP & Population 2022",
+      "queryLines": [
+        "SELECT\n",
+        "  Province,\n",
+        "  Total_GDP_CAD,\n",
+        "  Total_Population,\n",
+        "  GDP_per_Capita_CAD,\n",
+        "  CASE Province\n",
+        "    WHEN 'Alberta' THEN 'CA-AB'\n",
+        "    WHEN 'British Columbia' THEN 'CA-BC'\n",
+        "    WHEN 'Manitoba' THEN 'CA-MB'\n",
+        "    WHEN 'New Brunswick' THEN 'CA-NB'\n",
+        "    WHEN 'Newfoundland and Labrador' THEN 'CA-NL'\n",
+        "    WHEN 'Northwest Territories' THEN 'CA-NT'\n",
+        "    WHEN 'Nova Scotia' THEN 'CA-NS'\n",
+        "    WHEN 'Nunavut' THEN 'CA-NU'\n",
+        "    WHEN 'Ontario' THEN 'CA-ON'\n",
+        "    WHEN 'Prince Edward Island' THEN 'CA-PE'\n",
+        "    WHEN 'Quebec' THEN 'CA-QC'\n",
+        "    WHEN 'Saskatchewan' THEN 'CA-SK'\n",
+        "    WHEN 'Yukon' THEN 'CA-YT'\n",
+        "  END AS Province_ISO\n",
+        "FROM\n",
+        "  replot.macroeconomics.can_gdp_per_capita_2022"
+      ]
+    },
+    {
+      "name": "93875155",
+      "displayName": "normalize",
+      "queryLines": [
+        "WITH total_sums AS (\n",
+        "  SELECT\n",
+        "    Province,\n",
+        "    Total_GDP_CAD,\n",
+        "    Total_Population,\n",
+        "    SUM(Total_GDP_CAD) OVER() as canada_gdp,\n",
+        "    SUM(Total_Population) OVER() as canada_pop\n",
+        "  FROM\n",
+        "    replot.macroeconomics.can_gdp_per_capita_2022\n",
+        ")\n",
+        "SELECT\n",
+        "  Province,\n",
+        "  ROUND((Total_GDP_CAD / canada_gdp) * 100, 2) AS `GDP_Share_Percent`,\n",
+        "  ROUND((Total_Population / canada_pop) * 100, 2) AS `Population_Share_Percent`\n",
+        "FROM\n",
+        "  total_sums\n",
+        "ORDER BY `GDP_Share_Percent` DESC"
+      ],
+      "catalog": "replot",
+      "schema": "macroeconomics"
+    }
+  ],
+  "pages": [
+    {
+      "name": "06de2438",
+      "displayName": "Main",
+      "layout": [
+        {
+          "widget": {
+            "name": "5c1df71f",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "93875155",
+                  "fields": [
+                    {
+                      "name": "Province",
+                      "expression": "`Province`"
+                    },
+                    {
+                      "name": "GDP_Share_Percent",
+                      "expression": "`GDP_Share_Percent`"
+                    },
+                    {
+                      "name": "Population_Share_Percent",
+                      "expression": "`Population_Share_Percent`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Populacja według prowincji",
+                "showTitle": true,
+                "showDescription": false
+              },
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Province",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative",
+                    "reverse": false
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "GDP_Share_Percent",
+                      "displayName": "PKB"
+                    },
+                    {
+                      "fieldName": "Population_Share_Percent",
+                      "displayName": "Populacja"
+                    }
+                  ],
+                  "axis": {
+                    "labelAngle": 0,
+                    "hideGrid": false,
+                    "hideLabels": true,
+                    "hideTitle": true
+                  }
+                },
+                "color": {
+                  "legend": {
+                    "position": "top"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "total_gdp_chart",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "canada_gdp_data",
+                  "fields": [
+                    {
+                      "name": "Province",
+                      "expression": "`Province`"
+                    },
+                    {
+                      "name": "max(GDP_per_Capita_CAD)",
+                      "expression": "MAX(`GDP_per_Capita_CAD`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Top prowincje - PKB na osobę",
+                "showTitle": true
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Province",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "max(GDP_per_Capita_CAD)",
+                  "axis": {
+                    "title": "PKB na osobę (CAD)"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 19,
+            "width": 8,
+            "height": 10
+          }
+        },
+        {
+          "widget": {
+            "name": "gdp_per_capita_map",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "canada_gdp_data",
+                  "fields": [
+                    {
+                      "name": "max(GDP_per_Capita_CAD)",
+                      "expression": "MAX(`GDP_per_Capita_CAD`)"
+                    },
+                    {
+                      "name": "Province_ISO",
+                      "expression": "`Province_ISO`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "mapProjection": {
+                "type": "mercator"
+              },
+              "mark": {
+                "opacity": 0.84
+              },
+              "frame": {
+                "title": "Mapa PKB na osobę - Kanada",
+                "showTitle": true,
+                "showDescription": false
+              },
+              "widgetType": "choropleth-map",
+              "encodings": {
+                "color": {
+                  "fieldName": "max(GDP_per_Capita_CAD)",
+                  "legend": {
+                    "title": "PKB/osobę (CAD)"
+                  },
+                  "displayName": "PKB na osobę",
+                  "scale": {
+                    "type": "quantitative",
+                    "colorRamp": {
+                      "mode": "scheme",
+                      "scheme": "blues"
+                    }
+                  }
+                },
+                "region": {
+                  "regionType": "mapbox-v4-admin",
+                  "admin0": {
+                    "type": "value",
+                    "value": "Canada",
+                    "geographicRole": "admin0-name"
+                  },
+                  "admin1": {
+                    "fieldName": "Province_ISO",
+                    "type": "field",
+                    "geographicRole": "admin1-iso-3166-2"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 8,
+            "height": 12
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
